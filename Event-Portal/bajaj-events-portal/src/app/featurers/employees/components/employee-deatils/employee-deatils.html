@@ -1,0 +1,47 @@
+<p>employee-deatils works!</p>
+@if(emp){
+    <h1>{{title}}</h1>
+    <h2>{{Subtitle}}</h2>
+    <table class="table table-hover table-striped">
+        <tbody>
+            <tr>
+                <th>Emp Id</th>
+                <td><span>{{emp.employeeId}}</span></td>
+            </tr>
+              <tr>
+                <th>Emp Name</th>
+                <td><span>{{emp.employeeName}}</span></td>
+            </tr>
+              <tr>
+                <th>Event addres</th>
+                <td><span>{{emp.address}}</span></td>
+            </tr>
+              <tr>
+                <th>City</th>
+                <td><span>{{emp.city}}</span></td>
+            </tr>
+              <tr>
+                <th>Event StartDate</th>
+                <td><span>{{emp.zipcode}}</span></td>
+            </tr>
+              <tr>
+                <th>Event EndDate</th>
+                <td><span>{{emp.phone}}</span></td>
+            </tr>
+              <tr>
+                <th>Event Fees</th>
+                <td><span>{{emp.email}}</span></td>
+            </tr>
+              <tr>
+                <th>Event SeatsFilled</th>
+                <td><span>{{emp.skillSets}}</span></td>
+            </tr>
+              <tr>
+                <th>Event Logo</th>
+                <td><span>{{emp.country}}</span></td>
+            </tr>
+        </tbody>
+    </table>
+}@else {
+    <h4>We did not find event!</h4>
+}

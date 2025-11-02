@@ -1,0 +1,53 @@
+<p>employee-list works!</p>
+
+@if(emp && emp.length>0){
+
+
+
+<h1>{{title}}</h1>
+<hr>
+<h2>{{subtitle}}</h2>
+
+<div class="container row">
+    <input type="search" id="inputSearch" class="form-control" placeholder="Search Emp Name"
+    [(ngModel)]="searchChars"  >
+  </div>
+
+<table class="table table-hover table-striped">
+
+    <thead>
+        <tr>
+            @for(col of columns ; track $index){
+                <th>{{col}}</th>
+
+            }
+        </tr>
+    </thead>
+    <tbody>
+
+
+     
+    @for(emp of filteredEvents|paginate:{itemsPerPage:pageSize, currentPage:pageNumber }; track $index){
+            <tr>
+            <td><span>{{emp.employeeName}}</span></td>
+        
+            <td><span>{{emp.city}}</span></td>
+            <td><span>{{emp.phone}}</span></td>
+            <td><span>{{emp.email}}</span></td>
+             <td><button class="btn btn-dark" (click)="onEmployeeSelection(emp)">Show Details </button></td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+   <div class="container text-center" class="my-pagination ">
+    <pagination-controls (pageChange)="pageNumber=$event"></pagination-controls>
+</div>
+
+
+<hr>
+<button class="btr btr-primary">Click me</button>
+<app-employee-deatils/>
+}@else {
+    <h4>Sorry Abhi data nhi he bad me ayoo bhaiiiiiiii</h4>
+}
